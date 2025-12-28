@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package llmsched.v1;
+
+option go_package = "github.com/yourusername/llmsched/pkg/pb";
+
+import "google/protobuf/timestamp.proto";
+
+// Node Service for node registration and management
+service NodeService {
+  rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc GetNode(GetNodeRequest) returns (GetNodeResponse);
+  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse);
+  rpc UpdateNodeResources(UpdateNodeResourcesRequest) returns (UpdateNodeResourcesResponse);
+}
+
+message NodeResources {
+  int32 total_cpu_cores = 1;
+  double total_memory_gb = 2;
+  int32 total_gpu_count = 3;
+  double total_gpu_memory_gb = 4;
+  double total_disk_gb = 5;
+  int32 available_cpu_cores = 6;
+  double available_memory_gb = 7;
+  int32 available_gpu_count = 8;
+  double available_gpu_memory_gb = 9;
+  double available_disk_gb = 10;
+}
+
+message RegisterNodeRequest {
+  string hostname = 1;
+  string ip_address = 2;
+  NodeResources resources = 3;
+  string pool = 4;
+  map<string, string> labels = 5;
+  map<string, string> capabilities = 6;
+  string container_runtime = 7;
+}
+
+message RegisterNodeResponse {
+  string node_id = 1;
+  bool success = 2;
+}
+
+message HeartbeatRequest {
+  string node_id = 1;
+  NodeResources resources = 2;
+  int32 running_jobs = 3;
+}
+
+message HeartbeatResponse {
+  bool success = 1;
+  google.protobuf.Timestamp timestamp = 2;
+}
+
+message GetNodeRequest {
+  string node_id = 1;
+}
+
+message NodeInfo {
+  string node_id = 1;
+  string hostname = 2;
+  string ip_address = 3;
+  string status = 4;
+  google.protobuf.Timestamp registered_at = 5;
+  google.protobuf.Timestamp last_heartbeat = 6;
+  NodeResources resources = 7;
+  string pool = 8;
+  map<string, string> labels = 9;
+  int32 running_jobs = 10;
+  int32 total_jobs_run = 11;
+}
+
+message GetNodeResponse {
+  NodeInfo node = 1;
+}
+
+message ListNodesRequest {
+  string status = 1;
+  string pool = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+}
+
+message ListNodesResponse {
+  repeated NodeInfo nodes = 1;
+  int32 total = 2;
+}
+
+message UpdateNodeResourcesRequest {
+  string node_id = 1;
+  NodeResources resources = 2;
+}
+
+message UpdateNodeResourcesResponse {
+  bool success = 1;
+}

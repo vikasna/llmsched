@@ -1,0 +1,23 @@
+server:
+  name: "llm-scheduling-engine"
+  environment: "development"
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "llmsched"
+  password: "llmsched123"
+  database: "llmsched"
+
+message_bus:
+  url: "nats://localhost:4222"
+
+llm:
+  model_name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  device: "auto"  # auto, cpu, or cuda
+  max_new_tokens: 256
+  temperature: 0.7
+
+logging:
+  level: "info"
+  format: "json"

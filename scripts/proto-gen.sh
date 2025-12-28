@@ -2,6 +2,11 @@
 
 set -e
 
+# Source Go environment
+if [ -f /etc/profile.d/go.sh ]; then
+    source /etc/profile.d/go.sh
+fi
+
 PROTO_DIR="api/v1"
 GO_OUT="pkg/pb"
 PYTHON_OUT="python/pb"

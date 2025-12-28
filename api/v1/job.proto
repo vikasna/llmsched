@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package llmsched.v1;
+
+option go_package = "github.com/yourusername/llmsched/pkg/pb";
+
+import "google/protobuf/timestamp.proto";
+
+// Job Service for job management
+service JobService {
+  rpc SubmitJob(SubmitJobRequest) returns (SubmitJobResponse);
+  rpc GetJob(GetJobRequest) returns (GetJobResponse);
+  rpc ListJobs(ListJobsRequest) returns (ListJobsResponse);
+  rpc CancelJob(CancelJobRequest) returns (CancelJobResponse);
+  rpc UpdateJobStatus(UpdateJobStatusRequest) returns (UpdateJobStatusResponse);
+  rpc GetPendingJobs(GetPendingJobsRequest) returns (GetPendingJobsResponse);
+}
+
+message ResourceRequirements {
+  int32 cpu_cores = 1;
+  double memory_gb = 2;
+  int32 gpu_count = 3;
+  double gpu_memory_gb = 4;
+  double disk_gb = 5;
+}
+
+message ContainerSpec {
+  string image = 1;
+  string pull_policy = 2;
+  repeated string entrypoint = 3;
+  string working_dir = 4;
+  string user = 5;
+  map<string, string> environment = 6;
+}
+
+message SubmitJobRequest {
+  string name = 1;
+  string script = 2;
+  string priority = 3;
+  string queue = 4;
+  ResourceRequirements resources = 5;
+  ContainerSpec container = 6;
+  map<string, string> environment = 7;
+  repeated string depends_on = 8;
+  map<string, string> tags = 9;
+  string user_id = 10;
+}
+
+message SubmitJobResponse {
+  string job_id = 1;
+  string status = 2;
+  google.protobuf.Timestamp submitted_at = 3;
+}
+
+message GetJobRequest {
+  string job_id = 1;
+}
+
+message JobInfo {
+  string job_id = 1;
+  string name = 2;
+  string user_id = 3;
+  string status = 4;
+  string priority = 5;
+  string queue = 6;
+  google.protobuf.Timestamp submitted_at = 7;
+  google.protobuf.Timestamp scheduled_at = 8;
+  google.protobuf.Timestamp started_at = 9;
+  google.protobuf.Timestamp completed_at = 10;
+  string script = 11;
+  int32 exit_code = 12;
+  string node_id = 13;
+  ResourceRequirements resources = 14;
+  ContainerSpec container = 15;
+  string llm_reasoning = 16;
+}
+
+message GetJobResponse {
+  JobInfo job = 1;
+}
+
+message ListJobsRequest {
+  string status = 1;
+  string user_id = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+}
+
+message ListJobsResponse {
+  repeated JobInfo jobs = 1;
+  int32 total = 2;
+}
+
+message CancelJobRequest {
+  string job_id = 1;
+}
+
+message CancelJobResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message UpdateJobStatusRequest {
+  string job_id = 1;
+  string status = 2;
+  int32 exit_code = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+message UpdateJobStatusResponse {
+  bool success = 1;
+}
+
+message GetPendingJobsRequest {
+  int32 limit = 1;
+}
+
+message GetPendingJobsResponse {
+  repeated JobInfo jobs = 1;
+}

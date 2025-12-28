@@ -1,0 +1,14 @@
+server:
+  name: "api-gateway"
+  environment: "development"
+
+http:
+  listen: "0.0.0.0:8080"
+
+grpc:
+  job_queue_manager: "localhost:9091"
+  resource_manager: "localhost:9092"
+
+logging:
+  level: "info"
+  format: "json"

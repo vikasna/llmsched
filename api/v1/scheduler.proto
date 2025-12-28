@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package llmsched.v1;
+
+option go_package = "github.com/yourusername/llmsched/pkg/pb";
+
+import "google/protobuf/timestamp.proto";
+import "api/v1/job.proto";
+import "api/v1/node.proto";
+
+// Scheduler Service for LLM-based scheduling decisions
+service SchedulerService {
+  rpc ScheduleJob(ScheduleJobRequest) returns (ScheduleJobResponse);
+  rpc GetSchedulingContext(GetSchedulingContextRequest) returns (GetSchedulingContextResponse);
+}
+
+message ScheduleJobRequest {
+  string job_id = 1;
+  JobInfo job = 2;
+  repeated NodeInfo available_nodes = 3;
+}
+
+message ScheduleJobResponse {
+  string node_id = 1;
+  string reasoning = 2;
+  double confidence = 3;
+  bool success = 4;
+}
+
+message GetSchedulingContextRequest {
+  string job_id = 1;
+}
+
+message ClusterState {
+  int32 total_nodes = 1;
+  int32 available_nodes = 2;
+  int32 pending_jobs = 3;
+  int32 running_jobs = 4;
+  repeated NodeInfo nodes = 5;
+}
+
+message GetSchedulingContextResponse {
+  JobInfo job = 1;
+  ClusterState cluster_state = 2;
+}

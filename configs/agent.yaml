@@ -1,0 +1,22 @@
+server:
+  name: "node-agent"
+  environment: "development"
+
+grpc:
+  listen: "localhost:9092"  # Resource Manager address
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "llmsched"
+  password: "llmsched123"
+  database: "llmsched"
+  sslmode: "disable"
+
+message_bus:
+  urls:
+    - "nats://localhost:4222"
+
+logging:
+  level: "info"
+  format: "json"

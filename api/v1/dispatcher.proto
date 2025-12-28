@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package llmsched.v1;
+
+option go_package = "github.com/yourusername/llmsched/pkg/pb";
+
+import "google/protobuf/timestamp.proto";
+import "api/v1/job.proto";
+
+// Dispatcher Service for job execution management
+service DispatcherService {
+  rpc AssignJob(AssignJobRequest) returns (AssignJobResponse);
+  rpc ReportJobStatus(ReportJobStatusRequest) returns (ReportJobStatusResponse);
+  rpc StreamJobLogs(StreamJobLogsRequest) returns (stream LogEntry);
+}
+
+message AssignJobRequest {
+  string job_id = 1;
+  string node_id = 2;
+  JobInfo job = 3;
+}
+
+message AssignJobResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ReportJobStatusRequest {
+  string job_id = 1;
+  string node_id = 2;
+  string status = 3;
+  int32 exit_code = 4;
+  string error_message = 5;
+  google.protobuf.Timestamp timestamp = 6;
+}
+
+message ReportJobStatusResponse {
+  bool success = 1;
+}
+
+message StreamJobLogsRequest {
+  string job_id = 1;
+  bool follow = 2;
+}
+
+message LogEntry {
+  string job_id = 1;
+  string message = 2;
+  google.protobuf.Timestamp timestamp = 3;
+  string level = 4;
+}
