@@ -179,7 +179,7 @@ class LLMScheduler:
                 # Publish job.scheduled event
                 await self._publish_scheduled(job_id, selected_node["id"])
 
-                logger.info(f"Job {job_id} scheduled to node {selected_node['name']}")
+                logger.info(f"Job {job_id} scheduled to node {selected_node['hostname']}")
             else:
                 logger.warning(f"LLM could not select a node for job {job_id}")
 
@@ -206,7 +206,7 @@ class LLMScheduler:
 
             with self.db_conn.cursor() as cursor:
                 cursor.execute("""
-                    SELECT id, name, address, pool, resources
+                    SELECT id, hostname, ip_address, pool, resources
                     FROM nodes
                     WHERE status = 'online'
                       AND (resources->>'available_cpu_cores')::int >= %s
@@ -276,7 +276,7 @@ Available Nodes:
         for i, node in enumerate(nodes):
             node_res = node["resources"]
             prompt += f"""
-{i+1}. {node['name']} (Pool: {node['pool']})
+{i+1}. {node['hostname']} (Pool: {node['pool']})
    - Available CPU cores: {node_res.get('available_cpu_cores', 'N/A')}
    - Available Memory (GB): {node_res.get('available_memory_gb', 'N/A')}
    - Available GPUs: {node_res.get('available_gpu_count', 0)}

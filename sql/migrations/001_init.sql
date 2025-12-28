@@ -92,11 +92,13 @@ CREATE TABLE IF NOT EXISTS nodes (
     updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
+-- Unique constraint for nodes
+ALTER TABLE nodes ADD CONSTRAINT nodes_hostname_unique UNIQUE (hostname);
+
 -- Indexes for nodes
 CREATE INDEX IF NOT EXISTS idx_nodes_status ON nodes(status);
 CREATE INDEX IF NOT EXISTS idx_nodes_pool ON nodes(pool);
 CREATE INDEX IF NOT EXISTS idx_nodes_last_heartbeat ON nodes(last_heartbeat);
-CREATE INDEX IF NOT EXISTS idx_nodes_hostname ON nodes(hostname);
 
 -- Job logs table
 CREATE TABLE IF NOT EXISTS job_logs (

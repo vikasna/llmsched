@@ -74,10 +74,23 @@ func (s *Server) SubmitJob(ctx context.Context, req *pb.SubmitJobRequest) (*pb.S
 			"environment": req.Container.Environment,
 		}
 		containerJSON, _ = json.Marshal(container)
+	} else {
+		containerJSON = []byte("null")
 	}
 
-	environmentJSON, _ := json.Marshal(req.Environment)
-	tagsJSON, _ := json.Marshal(req.Tags)
+	var environmentJSON []byte
+	if req.Environment != nil && len(req.Environment) > 0 {
+		environmentJSON, _ = json.Marshal(req.Environment)
+	} else {
+		environmentJSON = []byte("null")
+	}
+
+	var tagsJSON []byte
+	if req.Tags != nil && len(req.Tags) > 0 {
+		tagsJSON, _ = json.Marshal(req.Tags)
+	} else {
+		tagsJSON = []byte("null")
+	}
 
 	// Insert job into database
 	query := `
