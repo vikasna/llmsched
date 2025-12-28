@@ -80,4 +80,29 @@ tmp/
 # OS files
 .DS_Store
 Thumbs.db
-logs/*.pid
+
+# Runtime logs and PIDs
+logs/
+*.pid
+
+# HuggingFace model cache (large model files)
+.cache/
+*.cache/
+huggingface/
+models/
+.huggingface/
+
+# PyTorch cache
+.torch/
+torch/
+*.pth
+*.pt
+*.ckpt
+
+# Transformers cache
+transformers_cache/
+.transformers_cache/
+
+# Common model cache locations
+~/.cache/huggingface/
+~/.cache/torch/

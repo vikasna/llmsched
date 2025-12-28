@@ -63,7 +63,12 @@ sudo ./scripts/setup-env.sh
 cd llm-engine
 pip install -r requirements.txt
 cd ..
+
+# Download LLM model (TinyLlama-1.1B, ~638MB)
+./scripts/download-model.sh
 ```
+
+**Note**: The model download is required before starting the LLM Scheduling Engine. The script will download and cache TinyLlama-1.1B-Chat-v1.0 (~638MB) in `~/.cache/huggingface/`. This is a one-time download.
 
 ### 3. Database Setup
 

@@ -178,7 +178,20 @@ python3.11 -m pip install -r requirements.txt
 cd ..
 ```
 
-**Note**: The first time you run the LLM engine, it will download TinyLlama-1.1B (~638MB). This requires internet connectivity.
+### 4. Download the LLM Model
+
+Before starting the services, download the TinyLlama model:
+
+```bash
+./scripts/download-model.sh
+```
+
+This script will:
+- Download TinyLlama-1.1B-Chat-v1.0 model (~638MB)
+- Cache it locally in `~/.cache/huggingface/hub/`
+- Verify the download completed successfully
+
+**Note**: This is a one-time download. The model files are cached and reused. Internet connectivity is required for the initial download.
 
 ## Starting Services
 
